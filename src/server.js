@@ -261,6 +261,7 @@ function createApp(options = {}) {
     next();
   });
   app.get('/favicon.svg', (req, res) => res.sendFile(path.join(__dirname, 'public', 'flux-gate.svg')));
+  app.use('/pwa', express.static(path.join(__dirname, 'public', 'pwa'), { index: false, redirect: false }));
   const renderLogin = (req, res, error = null) => res.render('login.ejs', {
     error, next: AdminAuth.next(req.body?.next || req.query.next), csrfToken: res.locals.csrfToken,
   });
